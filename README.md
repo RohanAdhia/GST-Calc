@@ -1,4 +1,4 @@
-# ledger. — GST & Business Calculator
+# Calcify. — GST & Business Calculator
 
 A responsive, dependency-light GST and margin calculator built with HTML, CSS and vanilla JavaScript.
 
