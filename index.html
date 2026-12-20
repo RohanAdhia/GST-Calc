@@ -1,36 +1,101 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb"><meta name="description" content="A simple GST and business margin calculator.">
-  <title>GST & Business Calculator</title><link rel="icon" href="favicon/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="A simple GST and business margin calculator.">
+  <title>GST & Business Calculator</title>
+  <link rel="icon" href="favicon/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
-<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">₹</span><span>Calcify<span class="brand-dot">.</span></span></a><nav><a class="nav-link active" href="index.html">GST calculator</a><a class="nav-link" href="margin.html">Margin calculator</a></nav><span class="top-note"><span class="live-dot"></span> Free business tools</span></header>
-<main class="page-wrap">
-  <section class="intro"><div><div class="eyebrow">SMARTER EVERYDAY CALCULATIONS</div><h1>Make every number<br><span>make sense.</span></h1><p>Quickly work out GST, understand the breakdown and get to your final price — without the spreadsheet.</p></div><div class="intro-art" aria-hidden="true"><div class="art-circle"></div><div class="art-card"><span>GST breakdown</span><strong>₹ 1,180.00</strong><small><i></i> Calculation ready</small></div><div class="art-chip">＋ 18% GST</div></div></section>
-  <section class="workspace">
-    <div class="section-heading"><div><span class="eyebrow">CALCULATOR 01</span><h2>GST calculator</h2><p>Enter an amount and choose how GST should be applied.</p></div><span class="pill">India · INR ₹</span></div>
-    <div class="calculator-grid">
-      <section class="panel input-panel">
-        <div class="field-label">HOW DO YOU WANT TO CALCULATE?</div>
-        <div class="mode-switch" role="radiogroup" aria-label="GST calculation mode"><button class="mode active" data-mode="inclusive" aria-pressed="true"><span class="mode-icon">↙</span><span><b>GST inclusive</b><small>GST is already included</small></span></button><button class="mode" data-mode="exclusive" aria-pressed="false"><span class="mode-icon">↗</span><span><b>GST exclusive</b><small>Add GST to the amount</small></span></button></div>
-        <label class="field-label" for="amount">ENTER AMOUNT</label><div class="amount-input"><span>₹</span><input id="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
-        <div class="field-label rate-label">SELECT GST RATE</div><div class="rate-grid" role="group" aria-label="GST rate"><button class="rate" data-rate="5">5%</button><button class="rate" data-rate="12">12%</button><button class="rate active" data-rate="18">18%</button><button class="rate" data-rate="28">28%</button></div>
-        <div class="action-row"><button class="primary-btn" id="calculate">Calculate GST <span>→</span></button><button class="clear-btn" id="clear">Reset</button></div>
-        <p class="helper">Tip: You can also press Enter to calculate.</p>
-      </section>
-      <section class="panel result-panel" aria-live="polite"><div class="result-top"><div><span class="eyebrow">YOUR SUMMARY</span><h3>Here’s the breakdown</h3></div><span class="result-icon">✦</span></div>
-        <div id="empty-state" class="empty-state"><div class="empty-icon">₹</div><b>Your numbers will appear here</b><p>Enter an amount and hit calculate to see your GST summary.</p></div>
-        <div id="results" hidden><div class="total-card"><span id="total-caption">TOTAL AMOUNT</span><strong id="total">₹0.00</strong><small id="total-note">Including GST</small></div><div class="breakdown"><div><span>Base amount</span><b id="base">₹0.00</b></div><div><span>GST rate</span><b id="rate-out">18%</b></div><div><span>CGST <small>(half of GST)</small></span><b id="cgst">₹0.00</b></div><div><span>SGST <small>(half of GST)</small></span><b id="sgst">₹0.00</b></div><div class="break-total"><span>Total GST</span><b id="gst">₹0.00</b></div></div><button class="copy-btn" id="copy">▢ &nbsp; Copy breakdown</button></div>
-        <div class="result-foot"><span>✧</span> Rounded to 2 decimal places</div>
-      </section>
-    </div>
-  </section>
-  <section class="feature-strip"><div class="feature"><span>01</span><div><b>Clear breakdown</b><p>See the base price and GST separately.</p></div></div><div class="feature"><span>02</span><div><b>Two GST modes</b><p>Calculate inclusive or exclusive amounts.</p></div></div><div class="feature"><span>03</span><div><b>Made for India</b><p>Rupee formatting and common GST rates.</p></div></div></section>
-  <footer><span>Made with <span class="heart">♥</span> by Rohan Adhia</span><span>Simple tools. Clear decisions.</span></footer>
-</main><script src="js/index.js"></script>
-</body></html>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">₹</span><span>Calcify<span
+          class="brand-dot">.</span></span></a>
+    <nav><a class="nav-link active" href="index.html">GST calculator</a><a class="nav-link" href="margin.html">Margin
+        calculator</a></nav><span class="top-note"><span class="live-dot"></span> Free business tools</span>
+  </header>
+  <main class="page-wrap">
+    <!-- <section class="intro"><div><div class="eyebrow">SMARTER EVERYDAY CALCULATIONS</div><h1>Make every number<br><span>make sense.</span></h1><p>Quickly work out GST, understand the breakdown and get to your final price — without the spreadsheet.</p></div><div class="intro-art" aria-hidden="true"><div class="art-circle"></div><div class="art-card"><span>GST breakdown</span><strong>₹ 1,180.00</strong><small><i></i> Calculation ready</small></div><div class="art-chip">＋ 18% GST</div></div></section> -->
+    <section class="workspace">
+      <div class="section-heading">
+        <div><span class="eyebrow">CALCULATOR 01</span>
+          <h2>GST calculator</h2>
+          <p>Enter an amount and choose how GST should be applied.</p>
+        </div><span class="pill">India · INR ₹</span>
+      </div>
+      <div class="calculator-grid">
+        <section class="panel input-panel">
+          <div class="field-label">HOW DO YOU WANT TO CALCULATE?</div>
+          <div class="mode-switch" role="radiogroup" aria-label="GST calculation mode"><button class="mode active"
+              data-mode="inclusive" aria-pressed="true"><span class="mode-icon">↙</span><span><b>GST
+                  inclusive</b><small>GST is already included</small></span></button><button class="mode"
+              data-mode="exclusive" aria-pressed="false"><span class="mode-icon">↗</span><span><b>GST
+                  exclusive</b><small>Add GST to the amount</small></span></button></div>
+          <label class="field-label" for="amount">ENTER AMOUNT</label>
+          <div class="amount-input"><span>₹</span><input id="amount" type="number" min="0" step="0.01"
+              inputmode="decimal" placeholder="0.00"></div>
+          <div class="field-label rate-label">SELECT GST RATE</div>
+          <div class="rate-grid" role="group" aria-label="GST rate"><button class="rate"
+              data-rate="5">5%</button><button class="rate" data-rate="12">12%</button><button class="rate active"
+              data-rate="18">18%</button><button class="rate" data-rate="28">28%</button></div>
+          <div class="action-row"><button class="primary-btn" id="calculate">Calculate GST
+              <span>→</span></button><button class="clear-btn" id="clear">Reset</button></div>
+          <p class="helper">Tip: You can also press Enter to calculate.</p>
+        </section>
+        <section class="panel result-panel" aria-live="polite">
+          <div class="result-top">
+            <div><span class="eyebrow">YOUR SUMMARY</span>
+              <h3>Here’s the breakdown</h3>
+            </div><span class="result-icon">✦</span>
+          </div>
+          <div id="empty-state" class="empty-state">
+            <div class="empty-icon">₹</div><b>Your numbers will appear here</b>
+            <p>Enter an amount and hit calculate to see your GST summary.</p>
+          </div>
+          <div id="results" hidden>
+            <div class="total-card"><span id="total-caption">TOTAL AMOUNT</span><strong id="total">₹0.00</strong><small
+                id="total-note">Including GST</small></div>
+            <div class="breakdown">
+              <div><span>Base amount</span><b id="base">₹0.00</b></div>
+              <div><span>GST rate</span><b id="rate-out">18%</b></div>
+              <div><span>CGST <small>(half of GST)</small></span><b id="cgst">₹0.00</b></div>
+              <div><span>SGST <small>(half of GST)</small></span><b id="sgst">₹0.00</b></div>
+              <div class="break-total"><span>Total GST</span><b id="gst">₹0.00</b></div>
+            </div><button class="copy-btn" id="copy">▢ &nbsp; Copy breakdown</button>
+          </div>
+          <div class="result-foot"><span>✧</span> Rounded to 2 decimal places</div>
+        </section>
+      </div>
+    </section>
+    <section class="feature-strip">
+      <div class="feature"><span>01</span>
+        <div><b>Clear breakdown</b>
+          <p>See the base price and GST separately.</p>
+        </div>
+      </div>
+      <div class="feature"><span>02</span>
+        <div><b>Two GST modes</b>
+          <p>Calculate inclusive or exclusive amounts.</p>
+        </div>
+      </div>
+      <div class="feature"><span>03</span>
+        <div><b>Made for India</b>
+          <p>Rupee formatting and common GST rates.</p>
+        </div>
+      </div>
+    </section>
+    <footer><span>Made with <span class="heart">♥</span> by Rohan Adhia</span><span>Simple tools. Clear
+        decisions.</span></footer>
+  </main>
+  <script src="js/index.js"></script>
+</body>
+
+</html>
